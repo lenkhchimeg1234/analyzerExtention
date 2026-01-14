@@ -1,0 +1,100 @@
+{
+  "name": "code-analyzer",
+  "displayName": "Code Structure Analyzer",
+  "description": "Кодын бүтцийг задлан graph хэлбэрээр харуулдаг extension",
+  "version": "0.1.0",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeAnalyzer.analyzeWorkspace",
+        "title": "Analyze Workspace",
+        "category": "Code Analyzer"
+      },
+      {
+        "command": "codeAnalyzer.analyzeCurrentFile",
+        "title": "Analyze Current File",
+        "category": "Code Analyzer"
+      },
+      {
+        "command": "codeAnalyzer.analyzeSelection",
+        "title": "Analyze Selected Code",
+        "category": "Code Analyzer"
+      },
+      {
+        "command": "codeAnalyzer.clearGraph",
+        "title": "Clear Graph"
+      },
+      {
+        "command": "codeAnalyzer.loadHistory",
+        "title": "Load History"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "code-analyzer-sidebar",
+          "title": "Code Analyzer",
+          "icon": "$(graph-scatter)"
+        }
+      ]
+    },
+    "views": {
+      "code-analyzer-sidebar": [
+        {
+          "id": "codeGraphView",
+          "name": "Code Graph",
+          "type": "webview"
+        },
+        {
+          "id": "analysisHistory",
+          "name": "History"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codeAnalyzer.analyzeSelection",
+          "group": "navigation",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "codeAnalyzer.analyzeCurrentFile",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "codeAnalyzer.analyzeSelection",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.9.3"
+  }
+}
